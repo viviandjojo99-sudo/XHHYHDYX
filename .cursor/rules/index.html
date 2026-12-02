@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>五行掷点 · Pentagon Radar Roller</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#efe6d2;--ink-rgb:38,34,29;--muted:#7a6f5f;--card:rgba(250,244,229,.55);--line:rgba(38,34,29,.18);
+--ev-rgb:63,127,107;--gold-rgb:217,165,33;--cin-rgb:184,50,42;--ochre-rgb:154,91,46;--gold-txt:#a77a0c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1b1a17;--ink-rgb:226,219,200;--muted:#9a917f;--card:rgba(44,41,35,.55);--line:rgba(226,219,200,.16);--ev-rgb:111,181,156;--gold-rgb:227,179,65;--cin-rgb:214,87,76;--ochre-rgb:201,138,85;--gold-txt:#e3b341}}
+:root[data-theme="dark"]{--paper:#1b1a17;--ink-rgb:226,219,200;--muted:#9a917f;--card:rgba(44,41,35,.55);--line:rgba(226,219,200,.16);--ev-rgb:111,181,156;--gold-rgb:227,179,65;--cin-rgb:214,87,76;--ochre-rgb:201,138,85;--gold-txt:#e3b341}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;color:rgb(var(--ink-rgb));display:flex;justify-content:center;font-family:"Noto Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
+background-color:var(--paper);
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .33 0 0 0 0 .22 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main{position:relative;width:100%;max-width:520px;padding:18px 16px 36px}
+.mt{position:absolute;left:0;top:0;width:100%;height:150px;pointer-events:none;-webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent)}
+.mt path{fill:rgb(var(--ink-rgb))}
+header{position:relative;text-align:center;padding-top:6px}
+h1{font-family:"Ma Shan Zheng","STKaiti","KaiTi",serif;font-weight:400;font-size:2.6rem;margin:0;letter-spacing:.15em}
+.en{font-size:.78rem;letter-spacing:.3em;color:var(--muted);text-transform:uppercase;margin:0}
+p.sub{margin:10px 0 14px;color:var(--muted);font-size:.85rem;line-height:1.6}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px}
+canvas{width:100%;height:auto;display:block;aspect-ratio:1/1}
+#legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:.76rem;margin-top:10px;color:var(--muted)}
+#legend i{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:5px;vertical-align:-1px}
+#result{display:flex;justify-content:center;align-items:center;gap:16px;min-height:96px;margin:6px 0 10px}
+#zh{font-family:"Ma Shan Zheng","STKaiti","KaiTi",serif;font-size:3rem;line-height:1.1;text-align:center}
+#result .en{text-align:center;margin-top:2px}
+.seal{width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:rgb(var(--cin-rgb));color:var(--paper);font-family:"Ma Shan Zheng","STKaiti","KaiTi",serif;font-size:2rem;border-radius:5px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.22);transform:rotate(-6deg);visibility:hidden}
+.seal.on{visibility:visible;animation:stamp .35s ease-out}
+@keyframes stamp{from{transform:scale(1.9) rotate(-14deg);opacity:0}to{transform:scale(1) rotate(-6deg);opacity:1}}
+button{font-family:"Ma Shan Zheng","STKaiti","KaiTi",serif;font-size:1.5rem;letter-spacing:.2em;background:rgb(var(--cin-rgb));color:#f6efe0;border:0;border-radius:6px;padding:10px 20px;width:100%;cursor:pointer;box-shadow:inset 0 0 0 3px rgba(255,255,255,.18)}
+button:disabled{opacity:.5;cursor:default}
+.gh{font-weight:600;margin:8px 0 2px;font-size:.9rem}
+.row{display:grid;grid-template-columns:78px 1fr 30px;align-items:center;gap:8px;margin:4px 0;font-size:.85rem}
+.row output{text-align:right;color:var(--muted)}
+.zh1{font-size:1.1rem;margin-right:4px}
+input[type=range]{width:100%}
+select{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:4px;padding:3px 6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.grid2 label{font-size:.8rem}
+#tally{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-size:.85rem;color:var(--muted);margin-top:14px}
+#tally b{display:block;font-family:"Ma Shan Zheng","STKaiti",serif;font-weight:400;font-size:1.7rem}
+.note{font-size:.76rem;color:var(--muted);margin-top:14px;line-height:1.6}
+</style>
+</head>
+<body>
+<main>
+<svg class="mt" viewBox="0 0 520 150" preserveAspectRatio="none" aria-hidden="true">
+<path opacity=".07" d="M0 150V92Q40 44 84 78T154 60Q204 20 264 68T364 52Q434 32 474 72T520 62V150Z"/>
+<path opacity=".12" d="M0 150V118Q60 82 122 110T242 100Q322 66 382 106T520 96V150Z"/>
+</svg>
+<header>
+<h1>五行掷点</h1>
+<p class="en">Pentagon Radar Roller</p>
+<p class="sub">An ink drop is cast into the character’s ink-wash area. It rebounds off the edges, slows, and comes to rest. Where it rests decides the fate.</p>
+</header>
+<div class="card"><canvas id="c" width="480" height="480"></canvas></div>
+<div id="legend">
+<span><i style="background:rgba(var(--ink-rgb),.5)"></i>Character area · 墨</span>
+<span><i style="background:rgb(var(--ev-rgb))"></i>Event shape · 石绿</span>
+<span><i style="background:rgb(var(--gold-rgb))"></i>Critical success · 藤黄</span>
+<span><i style="background:rgb(var(--cin-rgb))"></i>Critical failure · 朱砂</span>
+</div>
+<div id="result"><div><div id="zh"></div><div class="en" id="en"></div></div><div class="seal" id="seal"></div></div>
+<button id="roll">掷 · Cast</button>
+<div class="card" style="margin-top:14px" id="sliders"></div>
+<div class="grid2">
+<div class="card"><label>Core size · 大成功 <output id="o1">35%</output></label><input id="critS" type="range" min="10" max="90" value="35"></div>
+<div class="card"><label>Fail margin · 大失败 <output id="o2">40%</output></label><input id="critF" type="range" min="5" max="100" value="40"></div>
+</div>
+<div id="tally"></div>
+<p class="note">Critical success = rests inside the gold core, a smaller copy of the event shape. Success = rests inside the event shape. Failure = outside it. Critical failure = rests in the red zone, beyond an enlarged copy of the event shape. In “internal roll” mode the fate is rolled first, and the simulated cast is repeated until the drop rests in a matching place.</p>
+</main>
+<script src="pentagon-roller.js"></script>
+
+</body>
+</html>
