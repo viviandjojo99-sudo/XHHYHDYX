@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>五行丹鼎 · Alchemy Hall</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;600&family=Noto+Serif+SC:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f3ef;--fg:#1d1d22;--mut:#77777f;--pan:#fff;--ln:rgba(29,29,34,.16);--mint:#5df2b6;--mintd:#2f8f72;--lav:#b9a8ff;--vio:#5a2fd0;--cob:#2a5bd7;--cin:#e0302a;--gold:#c79a1e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101015;--fg:#ececf2;--mut:#9a9aa6;--pan:#1a1a22;--ln:rgba(236,236,242,.18);--cin:#ff564d;--mintd:#4fd3a8;--vio:#8a6bff;--cob:#6f8cff}}
+:root[data-theme="dark"]{--bg:#101015;--fg:#ececf2;--mut:#9a9aa6;--pan:#1a1a22;--ln:rgba(236,236,242,.18);--cin:#ff564d;--mintd:#4fd3a8;--vio:#8a6bff;--cob:#6f8cff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans SC",system-ui,sans-serif;font-weight:400;min-height:100vh;display:flex;flex-direction:column}
+.zh{font-family:"Noto Serif SC","Songti SC",serif;font-weight:600}
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--ln)}
+header .t{font-size:1.4rem;letter-spacing:.15em}
+header small{color:var(--mut);letter-spacing:.2em;margin-left:6px}
+.chip{border:1px solid var(--ln);background:var(--pan);padding:3px 10px;border-radius:99px;font-size:.82rem}
+details{font-size:.82rem;color:var(--mut);margin-left:auto;max-width:420px}
+details p{margin:4px 0}
+#msg{padding:6px 14px;font-size:.82rem;color:var(--mut);min-height:2.6em;line-height:1.4}
+#evs{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;padding:8px 14px 16px;align-content:start}
+.ev{background:var(--pan);border:1px solid var(--ln);border-radius:4px;padding:10px;position:relative}
+.ev h3{margin:0;font-size:1.1rem;display:flex;align-items:center;gap:8px}
+.ev h3 i{font-style:normal;background:var(--cin);color:#fff;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:.9rem;transform:rotate(-6deg)}
+.ev h3 small{font-family:"Noto Sans SC",sans-serif;font-weight:300;color:var(--mut);font-size:.7rem;letter-spacing:.2em}
+.ev .need{font-size:.74rem;color:var(--mut);min-height:1.4em;margin:4px 0}
+.slots{display:flex;flex-wrap:wrap;gap:6px}
+.slot{width:78px;min-height:84px;border:1.5px dashed var(--ln);border-radius:4px;padding:4px;font-size:.7rem;color:var(--mut);display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer}
+.slot.ok{border-color:var(--mint);background:rgba(93,242,182,.14)}
+.slot.f{border-style:solid;color:var(--fg);background:var(--pan)}
+.slot.f:hover{border-color:var(--cin)}
+.cd{width:92px;min-height:112px;border:1.5px solid var(--ln);border-top-width:5px;border-radius:5px;background:var(--pan);padding:6px;font-size:.72rem;flex:none;cursor:pointer;text-align:center;display:flex;flex-direction:column;gap:3px;justify-content:center}
+.cd b,.slot b{display:inline-block;margin:0 2px;font-weight:600}
+.cd .n,.slot .n{font-family:"Noto Serif SC",serif;font-weight:600;font-size:.88rem;color:var(--fg)}
+.cd.c{border-top-color:var(--vio)}.cd.r{border-top-color:var(--cin)}.cd.l{border-top-color:var(--gold)}
+.cd.i,.cd.p,.cd.g{border-top-color:var(--mintd)}.cd.f,.cd.z{border-top-color:var(--cob)}
+.cd.sel{outline:2.5px solid var(--cin);transform:translateY(-6px)}
+.cd.dim{opacity:.4}
+#tray{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--ln);padding:8px 14px calc(10px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:end}
+.tabs{grid-column:1/3;display:flex;gap:6px}
+.tabs button{font:inherit;font-size:.8rem;border:1px solid var(--ln);background:var(--pan);color:var(--fg);padding:3px 12px;border-radius:99px;cursor:pointer}
+.tabs button.on{background:var(--fg);color:var(--bg)}
+#hand{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 4px;min-height:130px}
+#hand em{color:var(--mut);font-size:.8rem;align-self:center}
+#end{font-family:"Noto Serif SC",serif;font-weight:600;font-size:1.1rem;letter-spacing:.3em;border:0;background:var(--cin);color:#fff;padding:14px 18px;cursor:pointer;box-shadow:inset 0 0 0 3px rgba(255,255,255,.22)}
+#end:disabled{opacity:.5}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px));z-index:9}
+#modal[hidden]{display:none}
+.mbox{background:var(--pan);border:1px solid var(--ln);max-width:380px;width:100%;padding:14px;text-align:center}
+.mbox h3{margin:0 0 4px}
+.mbox svg{width:100%;max-width:300px}
+#mr{font-size:2rem;min-height:2.6rem;display:flex;justify-content:center;align-items:center;gap:10px}
+#mr i{font-style:normal;background:var(--cin);color:#fff;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;transform:rotate(-6deg)}
+#mb{font-family:"Noto Serif SC",serif;font-weight:600;font-size:1.2rem;letter-spacing:.4em;border:0;background:var(--cin);color:#fff;padding:10px 32px;cursor:pointer}
+#mi{font-size:.78rem;color:var(--mut);margin:6px 0}
+
+body{background-image:radial-gradient(circle at 50% 38%,rgba(93,242,182,.2),transparent 55%),radial-gradient(circle at 15% 85%,rgba(185,168,255,.18),transparent 45%)}
+#evs{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:22px 14px;max-width:780px;width:100%;margin:0 auto;padding:30px 14px;align-content:center}
+.evi{font:inherit;color:var(--fg);background:none;border:0;cursor:pointer;text-align:center;padding:6px}
+.evi .ic{width:80px;height:80px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,var(--pan) 46%,var(--h,rgba(93,242,182,.7)) 100%);transition:transform .15s}
+.evi:hover .ic{transform:scale(1.08)}
+.evi.alch{--h:rgba(185,168,255,.8)}.evi.grind{--h:rgba(244,200,106,.8)}.evi.proc{--h:rgba(106,140,255,.7)}.evi.gath{--h:rgba(93,242,182,.8)}
+.evi svg{width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.evi b{display:block;font-size:1.05rem}.evi small{display:block;color:var(--mut);letter-spacing:.2em;font-size:.62rem}
+.evi em{font-style:normal;font-size:.72rem;color:var(--mut)}
+.evi.ready .ic{box-shadow:0 0 0 3px var(--mint)}.evi.ready em{color:var(--mintd)}.evi.part em{color:var(--gold)}
+#tray{z-index:7}
+#dim{position:fixed;inset:0;background:rgba(8,8,14,.62);z-index:5}
+#page{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));bottom:calc(var(--th,190px) + 8px);z-index:6;display:grid;grid-template-columns:1fr 1fr;max-width:980px;margin:0 auto;overflow:hidden;border:1px solid var(--ln);background:var(--pan)}
+#page[hidden],#dim[hidden]{display:none}
+#page .bg{position:absolute;inset:0;width:100%;height:100%}
+.pl,.pr{position:relative;padding:16px;display:flex;flex-direction:column;overflow:auto;min-height:0}
+.pl{background:color-mix(in srgb,var(--pan) 80%,transparent)}
+.pr{background:color-mix(in srgb,var(--pan) 52%,transparent);justify-content:space-between;gap:10px}
+.pl h2{margin:0;font-size:1.7rem;letter-spacing:.2em}.pl small{color:var(--mut);letter-spacing:.25em;font-size:.72rem}
+.pl p{font-size:.85rem;line-height:1.7;margin:8px 0}
+#prs{width:100%;max-width:240px;align-self:center}
+#pc{font-size:.8rem;text-align:center;color:var(--mut);min-height:2.4em}
+#ps{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+#ps .slot{width:92px;min-height:104px;background:color-mix(in srgb,var(--pan) 80%,transparent)}
+#cf{font-family:"Noto Serif SC",serif;font-weight:600;font-size:1.15rem;letter-spacing:.35em;border:0;background:var(--cin);color:#fff;padding:12px;cursor:pointer;box-shadow:inset 0 0 0 3px rgba(255,255,255,.22)}
+#cf:disabled{opacity:.45;cursor:default}
+#px{position:absolute;right:8px;top:6px;z-index:2;font-size:1.1rem;background:none;border:0;color:var(--fg);cursor:pointer}
+@media (max-width:640px){#page{grid-template-columns:1fr;overflow:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="oMint"><stop offset="0" stop-color="#b9a8ff" stop-opacity=".9"/><stop offset=".45" stop-color="#ece8ff"/><stop offset=".78" stop-color="#5df2b6" stop-opacity=".9"/><stop offset="1" stop-color="#5df2b6" stop-opacity="0"/></radialGradient>
+<radialGradient id="oLeaf"><stop offset="0" stop-color="#1f8f78"/><stop offset=".55" stop-color="#6fb06a"/><stop offset="1" stop-color="#cdeacb"/></radialGradient>
+<radialGradient id="oGold"><stop offset=".55" stop-color="#f4c86a" stop-opacity=".9"/><stop offset="1" stop-color="#f4c86a" stop-opacity="0"/></radialGradient>
+<radialGradient id="oCob"><stop offset=".5" stop-color="#1a3cff"/><stop offset="1" stop-color="#1a3cff" stop-opacity="0"/></radialGradient>
+<linearGradient id="gBar"><stop offset="0" stop-color="#222"/><stop offset=".6" stop-color="#cfcfd4"/><stop offset="1" stop-color="#e6e6ea"/></linearGradient>
+<linearGradient id="gVio" x2="0" y2="1"><stop offset="0" stop-color="#4b21b0"/><stop offset="1" stop-color="#4b21b0" stop-opacity="0"/></linearGradient>
+<linearGradient id="gCob"><stop offset="0" stop-color="#1a3cff" stop-opacity=".2"/><stop offset="1" stop-color="#1a3cff"/></linearGradient>
+<path id="spk" d="M0-11C1-2 2-1 11 0 2 1 1 2 0 11-1 2-2 1-11 0-2-1-1-2 0-11Z"/>
+<symbol id="bg-alch" viewBox="0 0 360 200"><rect width="360" height="200" fill="#efeaff"/><circle cx="180" cy="78" r="78" fill="url(#oMint)"/><rect x="40" y="0" width="30" height="200" fill="url(#gVio)"/><rect x="290" y="0" width="30" height="200" fill="url(#gVio)"/><path d="M112 118Q180 92 248 118L238 170Q180 190 122 170Z" fill="url(#gBar)"/><path d="M128 176l-10 22M232 176l10 22" stroke="#444" stroke-width="5"/><path d="M20 150H340" stroke="#888" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/><g fill="none" stroke="#b9a8ff" stroke-width="2.5"><circle cx="90" cy="150" r="14"/><circle cx="270" cy="150" r="14"/></g><use href="#spk" x="150" y="60" fill="#fff"/><use href="#spk" x="214" y="44" fill="#fff"/></symbol>
+<symbol id="bg-grind" viewBox="0 0 360 200"><rect width="360" height="200" fill="#f6efd9"/><circle cx="180" cy="100" r="96" fill="url(#oGold)"/><circle cx="180" cy="100" r="62" fill="#d9d6cc" stroke="#777" stroke-width="2"/><circle cx="180" cy="100" r="40" fill="none" stroke="#777" stroke-dasharray="2 6" stroke-width="2"/><circle cx="180" cy="100" r="9" fill="#26262b"/><path d="M180 100L276 40" stroke="#26262b" stroke-width="5"/><rect x="266" y="30" width="20" height="20" fill="#e0302a"/><rect x="0" y="150" width="360" height="26" fill="url(#gBar)" opacity=".7"/><g fill="#f4c86a"><path d="M40 40l8 0-4 9zM60 40l8 0-4 9z"/></g></symbol>
+<symbol id="bg-proc" viewBox="0 0 360 200"><rect width="360" height="200" fill="#e9eefc"/><circle cx="180" cy="60" r="70" fill="url(#oCob)" opacity=".25"/><rect x="40" y="110" width="280" height="36" fill="url(#gCob)"/><path d="M120 100h120v52q-60 20-120 0z" fill="url(#gBar)"/><g fill="none" stroke="#1a3cff" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M150 88q-14-16 0-32t0-32"/><path d="M180 88q-14-16 0-32t0-32"/><path d="M210 88q-14-16 0-32t0-32"/></g><g fill="#f4c86a"><path d="M260 40l8 0-4 9zM280 40l8 0-4 9z"/></g><path d="M20 176H340" stroke="#111" stroke-width="2" stroke-dasharray="1 7"/></symbol>
+<symbol id="bg-gath" viewBox="0 0 360 200"><rect width="360" height="200" fill="#eef7f1"/><circle cx="250" cy="62" r="46" fill="url(#oMint)"/><path d="M0 200V120L60 70 110 118 170 54 240 130 300 90 360 140V200Z" fill="#b9a8ff" opacity=".5"/><path d="M0 200V150L70 112 130 150 200 100 280 160 360 126V200Z" fill="#9b86f0" opacity=".55"/><g fill="url(#oLeaf)" stroke="#2f7f6a"><ellipse cx="70" cy="168" rx="34" ry="10" transform="rotate(-18 70 168)"/><ellipse cx="300" cy="170" rx="30" ry="9" transform="rotate(14 300 170)"/></g><path d="M20 190H340" stroke="#2f7f6a" stroke-dasharray="1 7" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="ic-alch" viewBox="0 0 60 60"><path d="M12 26h36l-4 18q-14 7-28 0z"/><path d="M19 46l-3 9M41 46l3 9"/><path d="M23 20q-3-5 0-10M31 20q-3-5 0-10M39 20q-3-5 0-10"/></symbol>
+<symbol id="ic-grind" viewBox="0 0 60 60"><circle cx="30" cy="36" r="17"/><circle cx="30" cy="36" r="5"/><path d="M30 19V8h13"/></symbol>
+<symbol id="ic-proc" viewBox="0 0 60 60"><path d="M10 28h40v15q-20 9-40 0z"/><path d="M18 21q6-7 12 0t12 0"/><path d="M8 28h44"/></symbol>
+<symbol id="ic-gath" viewBox="0 0 60 60"><path d="M12 48Q12 14 48 12Q50 46 16 48Z"/><path d="M12 48L38 22"/></symbol>
+</defs></svg>
+<header>
+<div><span class="zh t">五行丹鼎</span><small>ALCHEMY HALL</small></div>
+<span class="chip" id="tn"></span><span class="chip" id="od"></span>
+<details><summary>规则 Rules</summary>
+<p>每回合：点选手牌，再点事件槽放入（再点槽取回）。放好后点“结算”。</p>
+<p>炼丹：人物+配方+三味药材（五行主属性须符合配方）。药材总和越能覆盖配方，墨点越易停在配方形状内。</p>
+<p>研磨：药材属性减半，得两份粉。炮制：两份相同药材，属性加倍，得一份膏。采药：人物+地点，可加干粮或丹药增益。</p>
+<p>炼丹与采药要“掷点”：成功率=你的属性对所需属性的覆盖度（越多越稳）。墨点停在绿色形状内为成功，金色核心为大成功，离得很远为大失败（人物受伤一回合）。按期交付订单即胜。</p></details>
+</header>
+<div id="msg"></div>
+<main id="evs"></main>
+<div id="dim" hidden></div>
+<section id="page" hidden><svg class="bg" viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice"><use id="pbg" href="#bg-alch"/></svg><button id="px" aria-label="关闭">✕</button>
+<div class="pl"><h2 class="zh" id="pn"></h2><small id="pe"></small><p id="pd"></p><svg id="prs" viewBox="0 0 240 240"></svg><div id="pc"></div></div>
+<div class="pr"><div><small style="color:var(--mut);letter-spacing:.2em">安排 · ASSIGN</small><div id="ps" style="margin-top:8px"></div></div><button id="cf">确认 Confirm</button></div></section>
+<footer id="tray"><div class="tabs" id="tabs"></div><div id="hand"></div><button id="end">结 算</button></footer>
+<div id="modal" hidden><div class="mbox"><h3 class="zh" id="mt"></h3><svg id="rs" viewBox="0 0 240 240"></svg><div id="mr"></div><div id="mi"></div><button id="mb">掷</button></div></div>
+<script>
+(function(){
+var EL=["金","木","水","火","土"],EC=["#c79a1e","#2fa879","#2a5bd7","#d6402f","#a0733f"];
+var HERB=[["白矾",[2,0,1,0,0]],["铜青",[2,0,0,1,0]],["青蒿",[0,2,1,0,0]],["当归",[0,2,0,0,1]],["荷露",[1,0,2,0,0]],["寒泉",[0,1,2,0,0]],["朱砂",[0,0,0,2,1]],["艾叶",[0,1,0,2,0]],["黄精",[0,1,0,0,2]],["茯苓",[1,0,0,0,2]]];
+var CH=[["云芷",[1,3,1,1,2]],["墨离",[3,1,0,2,1]],["青禾",[1,1,3,0,2]]];
+var RC=[{n:"回春丹",el:[1,3,4],r:[0,5,0,4,4]},{n:"清心散",el:[0,2,1],r:[4,3,4,0,0]},{n:"镇魂丹",el:[3,4,0],r:[4,0,0,5,4]}];
+var LC=[{n:"药圃",r:[0,3,2,0,2],l:[2,3,8,9]},{n:"山矿",r:[3,0,0,2,2],l:[0,1,6]},{n:"水泽",r:[2,2,3,0,0],l:[4,5,2]}];
+var OR=[{t:5,n:{z0:1}},{t:9,n:{z0:1,z1:2}},{t:14,n:{z1:1,z2:2,z0:1}}],LAST=14;
+var SL={alch:["c","r","e0","e1","e2"],grind:["c","h"],proc:["c","h","h2"],gath:["c","l","a"]};
+var NEED={alch:5,grind:2,proc:3,gath:2};
+var TT={alch:["炼丹","Alchemy","炼"],grind:["研磨","Grinding","磨"],proc:["炮制","Processing","制"],gath:["采药","Gathering","采"]};
+var TIER=[["大失败","凶","#e0302a"],["失败","败","#b0743a"],["成功","成","#2f8f72"],["大成功","吉","#c79a1e"]];
+var S,busy=false,$=function(i){return document.getElementById(i)};
+function fm(x){return Math.round(x*10)/10}
+function scale(v,f){return v.map(function(x){return x*f})}
+function vec(k){var c=k[0],i=+k.slice(1);
+ if(c=="i")return HERB[i][1];if(c=="p")return scale(HERB[i][1],.5);if(c=="g")return scale(HERB[i][1],2);
+ if(c=="c")return CH[i][1];if(c=="r")return RC[i].r;if(c=="l")return LC[i].r;if(c=="f")return [.6,.6,.6,.6,.6];return [1,1,1,1,1]}
+function nm(k){var c=k[0],i=+k.slice(1);
+ if(c=="i")return HERB[i][0];if(c=="p")return HERB[i][0]+"粉";if(c=="g")return HERB[i][0]+"膏";
+ if(c=="c")return CH[i][0];if(c=="r"||c=="z")return RC[i].n;if(c=="l")return LC[i].n;return "干粮"}
+function chips(v){return v.map(function(x,i){return x?"<b style=\"color:"+EC[i]+"\">"+EL[i]+fm(x)+"</b>":""}).join("")}
+function isU(k){return "crl".indexOf(k[0])>=0}
+function placed(k){return S.ev.some(function(e){return e.s.indexOf(k)>=0})}
+function avail(k){return isU(k)?(!placed(k)&&!S.inj[k]):(S.inv[k]||0)>0}
+function add(k,n){S.inv[k]=(S.inv[k]||0)+n}
+function take(k){if(isU(k))return avail(k);if((S.inv[k]||0)>0){S.inv[k]--;return true}return false}
+function ret(k){if(!isU(k))add(k,1)}
+function canPlace(i,j,k){var e=S.ev[i],s=SL[e.t][j],K=k[0];
+ if(s=="c")return K=="c"&&!S.inj[k];if(s=="r")return K=="r";if(s=="l")return K=="l";
+ if(s=="h")return K=="i";if(s=="h2")return k==e.s[1];if(s=="a")return K=="f"||K=="z";
+ if(s[0]=="e"){if(!e.s[1])return false;var v=vec(k);return "ipg".indexOf(K)>=0&&v[RC[+e.s[1].slice(1)].el[+s[1]]]==Math.max.apply(null,v)&&Math.max.apply(null,v)>0}
+ return false}
+function ready(e){for(var j=0;j<NEED[e.t];j++)if(!e.s[j])return false;return true}
+function init(){S={open:null,turn:1,inv:{i3:2,i7:2,i8:2,i0:1,i4:1,i2:1,f0:2},inj:{},sel:null,tab:"c",msg:["第1日。把牌放入事件槽，然后点“结算”。"],oi:0,
+ ev:["alch","grind","proc","gath","gath"].map(function(t){return {t:t,s:SL[t].map(function(){return null})}})};render()}
+function slotClick(i,j){if(busy)return;var e=S.ev[i],cur=e.s[j],s=SL[e.t][j];
+ if(cur){ret(cur);e.s[j]=null;
+  if(s=="r")for(var n=2;n<5;n++)if(e.s[n]){ret(e.s[n]);e.s[n]=null}
+  if(s=="h"&&e.s[2]){ret(e.s[2]);e.s[2]=null}}
+ else if(S.sel&&canPlace(i,j,S.sel)&&take(S.sel)){e.s[j]=S.sel;if(!isU(S.sel)&&!(S.inv[S.sel]>0))S.sel=null}
+ render()}
+function slotLabel(e,j){var s=SL[e.t][j];
+ if(s=="c")return "人物";if(s=="r")return "配方";if(s=="l")return "地点";if(s=="h")return "药材";if(s=="h2")return "同一药材";if(s=="a")return "增益(可选)";
+ return e.s[1]?"药材·"+EL[RC[+e.s[1].slice(1)].el[+s[1]]]:"药材(先放配方)"}
+var DESC={alch:"丹炉升温，药香渐起。选一位炼丹人与一张配方，再依配方放入三味药材。药材的五行之和越能覆盖配方所需，丹成之机越大。",
+ grind:"石磨轻转。把一味药材磨成细粉，属性减半，得粉两份——适合给配方做“微调”。",
+ proc:"文火慢熬。取两份相同的药材炮制成膏，属性加倍，却只得一份——药力浓缩，利于凑足高要求的配方。",
+ gath:"山野有药。派一位人物前往地点，所需属性由地点决定；可携干粮或丹药增益，提升成功之机。"};
+function ringsSVG(){var r="",k;for(k=1;k<=3;k++)r+="<polygon fill=\"none\" stroke=\"currentColor\" stroke-opacity=\".2\" points=\""+pts([0,1,2,3,4].map(function(i){var a=Math.PI/2-i*2*Math.PI/5;return [CX+Math.cos(a)*R*k/3,CX-Math.sin(a)*R*k/3]}))+"\"/>";
+ return r+EL.map(function(l,i){var a=Math.PI/2-i*2*Math.PI/5;return "<text x=\""+(CX+Math.cos(a)*(R+16))+"\" y=\""+(CX-Math.sin(a)*(R+16)+4)+"\" text-anchor=\"middle\" font-size=\"13\" fill=\""+EC[i]+"\" font-family=\"Noto Serif SC,serif\">"+l+"</text>"}).join("")}
+function sceneHTML(){return S.ev.map(function(e,i){var t=TT[e.t],st=ready(e)?"ready":(e.s.some(Boolean)?"part":"");
+ return "<button class=\"evi "+st+" "+e.t+"\" data-ev=\""+i+"\"><span class=\"ic\"><svg viewBox=\"0 0 60 60\"><use href=\"#ic-"+e.t+"\"/></svg></span><b class=\"zh\">"+t[0]+(e.t=="gath"?(i==3?" 一":" 二"):"")+"</b><small>"+t[1].toUpperCase()+"</small><em>"+(st=="ready"?"已就绪":st=="part"?"未完成":"待安排")+"</em></button>"}).join("")}
+function pageRender(){var p=$("page"),d=$("dim");if(S.open==null){p.hidden=true;d.hidden=true;return}
+ var e=S.ev[S.open],t=TT[e.t],i=S.open,j,pv=[0,0,0,0,0],rv=null,info="",duo=e.t=="alch"||e.t=="gath";p.hidden=false;d.hidden=false;
+ $("pbg").setAttribute("href","#bg-"+e.t);$("pn").textContent=t[0]+(e.t=="gath"?(i==3?" · 其一":" · 其二"):"");$("pe").textContent=t[1].toUpperCase();$("pd").textContent=DESC[e.t];
+ if(e.t=="alch"){if(e.s[0])pv=scale(vec(e.s[0]),.5);for(j=2;j<5;j++)if(e.s[j])pv=sum(pv,vec(e.s[j]));if(e.s[1])rv=vec(e.s[1])}
+ else if(e.t=="gath"){if(e.s[0])pv=vec(e.s[0]);if(e.s[2])pv=sum(pv,vec(e.s[2]));if(e.s[1])rv=vec(e.s[1])}
+ else if(e.s[1]){rv=vec(e.s[1]);pv=scale(rv,e.t=="grind"?.5:2)}
+ var mx=Math.max(3,Math.max.apply(null,pv),Math.max.apply(null,rv||[0])),P=poly(pv,mx),Q=rv?poly(rv,mx):[];
+ $("prs").innerHTML=ringsSVG()+(P.length?"<polygon fill=\"#222\" fill-opacity=\".22\" stroke=\"currentColor\" points=\""+pts(P)+"\"/>":"")+(Q.length?"<polygon fill=\"#5df2b6\" fill-opacity=\".3\" stroke=\"#2f8f72\" stroke-width=\"1.5\" stroke-dasharray=\"5 3\" points=\""+pts(Q)+"\"/>"+(duo?"<polygon fill=\"#f4c86a\" fill-opacity=\".5\" stroke=\"#c79a1e\" points=\""+pts(sc(Q,.4))+"\"/>":""):"");
+ if(duo){if(rv){var cov=rv.reduce(function(a,r,k){return a+Math.min(r,pv[k])},0)/rv.reduce(function(a,b){return a+b},0);info="成功率 ≈ "+Math.round(cov*100)+"%　所需 "+chips(rv)}else info="放入"+(e.t=="alch"?"配方":"地点")+"以显示所需形状"}
+ else info=rv?"原料 "+chips(rv)+"<br>成品 "+chips(pv)+(e.t=="grind"?"　×2":""):"放入药材以预览";
+ $("pc").innerHTML=info+"<br><span style=\"font-size:.7rem\">"+(duo?"灰=我方　绿虚线=所需　金=大成功核心":"灰=成品　绿虚线=原料")+"</span>";
+ var h="";SL[e.t].forEach(function(s,j){var k=e.s[j],ok=!k&&S.sel&&canPlace(i,j,S.sel);h+="<div class=\"slot"+(k?" f":"")+(ok?" ok":"")+"\" data-i=\""+i+"\" data-j=\""+j+"\">"+(k?"<span class=\"n\">"+nm(k)+"</span>"+chips(vec(k)):slotLabel(e,j))+"</div>"});
+ $("ps").innerHTML=h;$("cf").disabled=!ready(e)}
+function render(){
+ $("tn").textContent="第 "+Math.min(S.turn,LAST)+" / "+LAST+" 日";
+ var o=OR[S.oi];$("od").textContent=o?"订单：第"+o.t+"日前 "+Object.keys(o.n).map(function(k){return nm(k)+"×"+o.n[k]}).join(" ")+"（已有 "+Object.keys(o.n).map(function(k){return S.inv[k]||0}).join("/")+"）":"订单已全部完成";
+ $("msg").innerHTML=S.msg.slice(-7).join("<br>");
+ $("evs").innerHTML=sceneHTML();pageRender();
+ var tabs=[["c","人物"],["r","配方"],["i","药材"],["l","地点"],["f","物品"]];
+ $("tabs").innerHTML=tabs.map(function(t){return "<button data-t=\""+t[0]+"\" class=\""+(S.tab==t[0]?"on":"")+"\">"+t[1]+"</button>"}).join("");
+ var keys=[];
+ if(S.tab=="c")keys=["c0","c1","c2"];else if(S.tab=="r")keys=["r0","r1","r2"];else if(S.tab=="l")keys=["l0","l1","l2"];
+ else Object.keys(S.inv).sort().forEach(function(k){if(S.inv[k]>0&&(S.tab=="i"?"ipg":"fz").indexOf(k[0])>=0)keys.push(k)});
+ $("hand").innerHTML=keys.length?keys.map(function(k){var u=isU(k);return "<div class=\"cd "+k[0]+(S.sel==k?" sel":"")+(u&&!avail(k)?" dim":"")+"\" data-k=\""+k+"\"><span class=\"n\">"+nm(k)+"</span><div>"+chips(vec(k))+"</div>"+(u?(S.inj[k]?"<small>养伤</small>":""):"<small>×"+S.inv[k]+"</small>")+"</div>"}).join(""):"<em>（空）</em>";
+ $("end").disabled=busy;document.documentElement.style.setProperty("--th",$("tray").offsetHeight+"px")}
+// ---------- radar roll ----------
+var CX=120,R=94;
+function poly(v,mx){var nz=v.filter(function(x){return x>0}).length,p=[];if(!nz)return p;
+ for(var i=0;i<5;i++){var x=v[i];if(x<=0){if(nz>=3)continue;x=.3}var a=Math.PI/2-i*2*Math.PI/5;p.push([CX+Math.cos(a)*R*x/mx,CX-Math.sin(a)*R*x/mx])}return p}
+function ins(t,p){var o=false;for(var i=0,j=p.length-1;i<p.length;j=i++){var a=p[i],b=p[j];if((a[1]>t[1])!=(b[1]>t[1])&&t[0]<(b[0]-a[0])*(t[1]-a[1])/(b[1]-a[1])+a[0])o=!o}return o}
+function cen(p){var x=0,y=0;p.forEach(function(q){x+=q[0];y+=q[1]});return [x/p.length,y/p.length]}
+function sc(p,f){var c=cen(p);return p.map(function(q){return [c[0]+(q[0]-c[0])*f,c[1]+(q[1]-c[1])*f]})}
+function pts(p){return p.map(function(q){return q[0].toFixed(1)+","+q[1].toFixed(1)}).join(" ")}
+function sim(P){var c=cen(P),n=0;while(!ins(c,P)&&n++<300){var xs=P.map(function(q){return q[0]}),ys=P.map(function(q){return q[1]});c=[Math.min.apply(null,xs)+Math.random()*(Math.max.apply(null,xs)-Math.min.apply(null,xs)),Math.min.apply(null,ys)+Math.random()*(Math.max.apply(null,ys)-Math.min.apply(null,ys))]}
+ var x=c[0],y=c[1],a=Math.random()*6.283,dx=Math.cos(a),dy=Math.sin(a),dt=1/120,v0=14.7*R,k=Math.log(v0/(.018*R))/3,s=v0,out=[[x,y]];
+ if(P.length<3)return out;
+ for(var i=0;i<800&&s>.018*R;i++){var nx=x+dx*s*dt,ny=y+dy*s*dt;
+  if(ins([nx,ny],P)){x=nx;y=ny}else{var b=1e9,e=0;for(var j=0;j<P.length;j++){var A=P[j],B=P[(j+1)%P.length],ex=B[0]-A[0],ey=B[1]-A[1],t=Math.max(0,Math.min(1,((nx-A[0])*ex+(ny-A[1])*ey)/(ex*ex+ey*ey))),d=Math.hypot(nx-A[0]-ex*t,ny-A[1]-ey*t);if(d<b){b=d;e=j}}
+   var A2=P[e],B2=P[(e+1)%P.length],m=Math.hypot(B2[0]-A2[0],B2[1]-A2[1]),n0=-(B2[1]-A2[1])/m,n1=(B2[0]-A2[0])/m,dn=dx*n0+dy*n1;dx-=2*dn*n0;dy-=2*dn*n1}
+  s*=Math.exp(-k*dt);out.push([x,y])}
+ return out}
+function pick(P,Q,cov){var want=Math.random()<cov,p;for(var k=0;k<300;k++){p=sim(P);if(ins(p[p.length-1],Q)==want)break}return p}
+function roll(title,pv,rv){return new Promise(function(res){
+ var mx=Math.max(3,Math.max.apply(null,pv),Math.max.apply(null,rv)),P=poly(pv,mx),Q=poly(rv,mx),g="",cov=rv.reduce(function(a,r,i){return a+Math.min(r,pv[i])},0)/rv.reduce(function(a,b){return a+b},0);
+ for(var r=1;r<=3;r++)g+="<polygon fill=\"none\" stroke=\"currentColor\" stroke-opacity=\".2\" points=\""+pts(poly([r,r,r,r,r],3*1))+"\"/>";
+ var rings="";for(r=1;r<=3;r++){rings+="<polygon fill=\"none\" stroke=\"currentColor\" stroke-opacity=\".2\" points=\""+pts([0,1,2,3,4].map(function(i){var a=Math.PI/2-i*2*Math.PI/5;return [CX+Math.cos(a)*R*r/3,CX-Math.sin(a)*R*r/3]}))+"\"/>"}
+ var lab=EL.map(function(l,i){var a=Math.PI/2-i*2*Math.PI/5;return "<text x=\""+(CX+Math.cos(a)*(R+16))+"\" y=\""+(CX-Math.sin(a)*(R+16)+4)+"\" text-anchor=\"middle\" font-size=\"13\" fill=\""+EC[i]+"\" font-family=\"Noto Serif SC,serif\">"+l+"</text>"}).join("");
+ $("rs").innerHTML=rings+lab+"<polygon fill=\"#222\" fill-opacity=\".22\" stroke=\"currentColor\" points=\""+pts(P)+"\"/><polygon fill=\"#5df2b6\" fill-opacity=\".3\" stroke=\"#2f8f72\" stroke-width=\"1.5\" stroke-dasharray=\"5 3\" points=\""+pts(Q)+"\"/><polygon fill=\"#f4c86a\" fill-opacity=\".5\" stroke=\"#c79a1e\" points=\""+pts(sc(Q,.4))+"\"/><circle id=\"dt\" r=\"5\" cx=\""+CX+"\" cy=\""+CX+"\" fill=\"currentColor\" stroke=\"#fff\"/>";
+ $("mt").textContent=title;$("mr").innerHTML="";$("mi").innerHTML="成功率 "+Math.round(cov*100)+"%（属性覆盖所需的程度）<br>灰=我方属性区域（墨点在其中弹跳）　绿=所需形状　金=大成功核心";
+ $("mb").textContent="掷";$("mb").disabled=false;$("modal").hidden=false;
+ $("mb").onclick=function(){$("mb").disabled=true;var path=pick(P,Q,cov),t0=performance.now(),dot=$("dt");
+  (function f(now){var i=Math.floor((now-t0)/1000*120);
+   if(i>=path.length-1){var q=path[path.length-1],tr=!ins(q,Q)?(ins(q,sc(Q,3))?1:0):(ins(q,sc(Q,.4))?3:2),T=TIER[tr];
+    dot.setAttribute("cx",q[0]);dot.setAttribute("cy",q[1]);$("mr").innerHTML="<span style=\"color:"+T[2]+"\" class=\"zh\">"+T[0]+"</span><i class=\"zh\">"+T[1]+"</i>";
+    $("mb").textContent="继续";$("mb").disabled=false;$("mb").onclick=function(){$("modal").hidden=true;res(tr)};return}
+   dot.setAttribute("cx",path[i][0]);dot.setAttribute("cy",path[i][1]);requestAnimationFrame(f)})(t0)}})}
+// ---------- turn resolution ----------
+function sum(a,b){return a.map(function(x,i){return x+b[i]})}
+function loot(l,n,log){var got={};for(var i=0;i<n;i++){var h="i"+l[Math.floor(Math.random()*l.length)];add(h,1);got[h]=(got[h]||0)+1}
+ return Object.keys(got).map(function(k){return nm(k)+"×"+got[k]}).join("、")||"空手而归"}
+async function run(e,log){var c=e.s[0],cn=nm(c);
+ if(e.t=="grind"){var id=e.s[1].slice(1);add("p"+id,2);log.push("研磨："+cn+"把"+HERB[id][0]+"磨成"+HERB[id][0]+"粉×2。")}
+ else if(e.t=="proc"){var id2=e.s[1].slice(1);add("g"+id2,1);log.push("炮制："+cn+"用两份"+HERB[id2][0]+"制成"+HERB[id2][0]+"膏×1（属性加倍）。")}
+ else if(e.t=="gath"){var pv=sum(vec(c),e.s[2]?vec(e.s[2]):[0,0,0,0,0]),lc=LC[+e.s[1].slice(1)],tr=await roll("采药 · "+cn+" → "+lc.n,pv,lc.r);
+  log.push("采药（"+lc.n+"）："+TIER[tr][0]+"，得 "+loot(lc.l,tr,log)+"。");if(tr==0){S.inj[c]=1;log.push(cn+"受伤，需静养一日。")}}
+ else if(e.t=="alch"){var rc=RC[+e.s[1].slice(1)],pv2=scale(vec(c),.5);for(var j=2;j<5;j++)pv2=sum(pv2,vec(e.s[j]));
+  var tr2=await roll("炼丹 · "+cn+" → "+rc.n,pv2,rc.r),n=tr2==3?2:tr2==2?1:0;add("z"+e.s[1].slice(1),n);
+  log.push("炼丹（"+rc.n+"）："+TIER[tr2][0]+"，得丹×"+n+(tr2<2?"，药材尽毁":"")+"。");if(tr2==0){S.inj[c]=1;log.push(cn+"被丹火所伤，需静养一日。")}}}
+async function endTurn(){if(busy)return;busy=true;S.open=null;render();
+ Object.keys(S.inj).forEach(function(k){if(S.inj[k]>0)S.inj[k]--});
+ var log=[],any=false;
+ for(var i=0;i<S.ev.length;i++){var e=S.ev[i];if(ready(e)){any=true;await run(e,log)}else e.s.forEach(function(k){if(k)ret(k)})}
+ if(!any)log.push("本日无事发生。");
+ S.ev.forEach(function(e){e.s=e.s.map(function(){return null})});S.sel=null;
+ var o=OR[S.oi],over=null;
+ if(o&&o.t==S.turn){var ok=Object.keys(o.n).every(function(k){return (S.inv[k]||0)>=o.n[k]});
+  if(ok){Object.keys(o.n).forEach(function(k){S.inv[k]-=o.n[k]});S.oi++;log.push("订单交付完成！");if(!OR[S.oi])over="win"}else over="lose"}
+ S.msg=["第"+S.turn+"日结算："].concat(log);S.turn++;busy=false;render();
+ if(over||S.turn>LAST+1)finish(over||"lose")}
+function finish(r){$("rs").innerHTML="";$("mt").textContent=r=="win"?"功成名就":"订单未能交付";$("mr").innerHTML="<span class=\"zh\" style=\"color:"+(r=="win"?"#c79a1e":"#e0302a")+"\">"+(r=="win"?"大成功":"失败")+"</span>";
+ $("mi").textContent=r=="win"?"你按期交付了全部订单。":"期限已到，丹药不足。";$("mb").textContent="再来一局";$("mb").disabled=false;$("modal").hidden=false;$("mb").onclick=function(){$("modal").hidden=true;init()}}
+document.addEventListener("click",function(ev){var t=ev.target.closest(".slot,.cd,.tabs button,#end,.evi,#cf,#px,#dim");if(!t||busy&&t.id!="x")return;
+ if(t.dataset.ev!==undefined){S.open=+t.dataset.ev;return render()}
+ if(t.id=="cf"||t.id=="px"||t.id=="dim"){S.open=null;return render()}
+ if(t.id=="end")return endTurn();
+ if(t.dataset.t){S.tab=t.dataset.t;return render()}
+ if(t.classList.contains("slot"))return slotClick(+t.dataset.i,+t.dataset.j);
+ if(t.classList.contains("cd")){var k=t.dataset.k;if(isU(k)&&!avail(k))return;S.sel=S.sel==k?null:k;render()}});
+document.addEventListener("keydown",function(e){if(e.key=="Escape"&&S.open!=null&&!busy){S.open=null;render()}});
+window.addEventListener("resize",function(){render()});
+init();
+})();
+</script>
+</body>
+</html>
