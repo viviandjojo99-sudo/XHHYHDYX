@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>国风构成 · 赛博界面 UI Presentation</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;600&family=Noto+Serif+SC:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f7f5;--fg:#1d1d22;--mut:#77777f;--pan:#fff;--ln:rgba(29,29,34,.14);--mint:#5df2b6;--mintd:#2f8f72;--lav:#b9a8ff;--vio:#5a2fd0;--cob:#1a3cff;--ice:#8fd8ff;--cin:#e0302a;--gold:#f4c86a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101015;--fg:#ececf2;--mut:#9a9aa6;--pan:#181820;--ln:rgba(236,236,242,.16);--cin:#ff564d;--mintd:#4fd3a8;--vio:#8a6bff;--cob:#4a66ff}}
+:root[data-theme="dark"]{--bg:#101015;--fg:#ececf2;--mut:#9a9aa6;--pan:#181820;--ln:rgba(236,236,242,.16);--cin:#ff564d;--mintd:#4fd3a8;--vio:#8a6bff;--cob:#4a66ff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans SC",system-ui,sans-serif;font-weight:300}
+main{max-width:1000px;margin:0 auto;padding:28px 16px 60px}
+h1,h2,.zh{font-family:"Noto Serif SC","Songti SC",serif;font-weight:600}
+h1{font-size:clamp(2rem,6vw,3.4rem);margin:0;letter-spacing:.08em}
+h2{font-size:1.4rem;margin:56px 0 4px;letter-spacing:.1em}
+h2 small{font-family:"Noto Sans SC",sans-serif;font-weight:300;color:var(--mut);font-size:.8rem;letter-spacing:.2em;margin-left:10px}
+p{line-height:1.7;color:var(--mut);margin:.4em 0}
+.sw{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.sw div{flex:1 1 110px;font-size:.78rem;border:1px solid var(--ln);background:var(--pan)}
+.sw i{display:block;height:46px}
+.sw span{display:block;padding:6px 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px;margin-top:16px}
+figure{margin:0}
+figcaption{text-align:right;font-size:.85rem;margin-top:6px}
+.art{background:var(--pan);border:1px solid var(--ln)}
+.art svg{display:block;width:100%;height:auto}
+.scr{container-type:inline-size;position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--pan);border:1px solid var(--ln);font-size:1.7cqw}
+.scr>*{position:absolute}
+.fill{inset:0;width:100%;height:100%}
+.halo{left:50%;top:50%;width:38cqw;height:38cqw;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(185,168,255,.55) 0,rgba(93,242,182,.6) 48%,rgba(93,242,182,0) 70%)}
+.gbar{left:6%;right:6%;top:47%;height:13%;background:linear-gradient(90deg,#26262b,#c9c9d0 45%,#c9c9d0 55%,#26262b);opacity:.8}
+.top{left:3%;right:3%;top:4%;display:flex;justify-content:space-between;align-items:center;gap:1cqw}
+.chip{border:1px solid var(--ln);background:var(--pan);padding:.5cqw 1.3cqw;border-radius:99px;white-space:nowrap}
+.chip b{display:inline-block;width:1.1cqw;height:1.1cqw;border-radius:50%;margin-right:.5cqw}
+.dock{left:50%;bottom:4%;transform:translateX(-50%);display:flex;gap:3cqw}
+.btn{text-align:center;font-size:1.5cqw}
+.btn u{display:block;width:8cqw;height:8cqw;margin:0 auto .5cqw;border-radius:50%;border:.45cqw solid var(--mint);position:relative;text-decoration:none}
+.btn u::after{content:"";position:absolute;inset:27%;border:.35cqw solid var(--mint);transform:rotate(45deg)}
+.sealv{background:var(--cin);color:#fff;font-family:"Noto Serif SC",serif;writing-mode:vertical-rl;letter-spacing:.3cqw;padding:1cqw .7cqw;font-size:2.2cqw;border-radius:.3cqw;box-shadow:inset 0 0 0 .3cqw rgba(255,255,255,.25)}
+.node{width:8cqw;height:8cqw;border-radius:50%;border:.45cqw solid var(--mint);transform:translate(-50%,-50%);background:var(--pan)}
+.node::after{content:"";position:absolute;inset:27%;border:.35cqw solid var(--mint);transform:rotate(45deg)}
+.node.cur{border-color:var(--vio);box-shadow:0 0 0 2cqw rgba(185,168,255,.35),0 0 4cqw rgba(93,242,182,.7)}
+.lab{transform:translateX(-50%);font-size:1.5cqw;white-space:nowrap}
+.card{right:3%;top:8%;bottom:6%;width:50%;border:1px solid var(--ln);background:var(--pan);padding:2.2cqw;display:flex;flex-direction:column;gap:1cqw}
+.card h3{margin:0;font-family:"Noto Serif SC",serif;font-size:3.4cqw;letter-spacing:.3cqw}
+.card p{margin:0;font-size:1.5cqw}
+.cast{font-family:"Noto Serif SC",serif;font-size:2.4cqw;letter-spacing:.6cqw;border:0;background:var(--cin);color:#fff;padding:1cqw 0;cursor:pointer;box-shadow:inset 0 0 0 .3cqw rgba(255,255,255,.25)}
+.cast:disabled{opacity:.5}
+.res{display:flex;align-items:center;gap:1.2cqw;min-height:5.6cqw;font-family:"Noto Serif SC",serif;font-size:3.2cqw}
+.res i{font-style:normal;width:5cqw;height:5cqw;display:flex;align-items:center;justify-content:center;background:var(--cin);color:#fff;font-size:3cqw;transform:rotate(-6deg)}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.tier{border:1px solid var(--ln);background:var(--pan);padding:16px;position:relative;overflow:hidden}
+.tier .zh{font-size:1.6rem}.tier small{display:block;color:var(--mut);letter-spacing:.2em;font-size:.7rem}
+.tier em{position:absolute;right:-18px;top:-18px;width:90px;height:90px;border-radius:50%}
+ul{color:var(--mut);line-height:1.8;padding-left:1.1em}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="oMint"><stop offset="0" stop-color="#b9a8ff" stop-opacity=".9"/><stop offset=".45" stop-color="#ece8ff"/><stop offset=".78" stop-color="#5df2b6" stop-opacity=".9"/><stop offset="1" stop-color="#5df2b6" stop-opacity="0"/></radialGradient>
+<radialGradient id="oLeaf"><stop offset="0" stop-color="#1f8f78"/><stop offset=".55" stop-color="#6fb06a"/><stop offset="1" stop-color="#cdeacb"/></radialGradient>
+<radialGradient id="oIce"><stop offset="0" stop-color="#ff9ec9"/><stop offset=".45" stop-color="#7fa8ff"/><stop offset="1" stop-color="#8fd8ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="oCob"><stop offset=".5" stop-color="#1a3cff"/><stop offset="1" stop-color="#1a3cff" stop-opacity="0"/></radialGradient>
+<linearGradient id="gBar"><stop offset="0" stop-color="#222"/><stop offset=".6" stop-color="#cfcfd4"/><stop offset="1" stop-color="#e6e6ea"/></linearGradient>
+<linearGradient id="gVio" x2="0" y2="1"><stop offset="0" stop-color="#4b21b0"/><stop offset="1" stop-color="#4b21b0" stop-opacity="0"/></linearGradient>
+<linearGradient id="gCob"><stop offset="0" stop-color="#1a3cff" stop-opacity=".2"/><stop offset="1" stop-color="#1a3cff"/></linearGradient>
+<linearGradient id="gPink" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#ffc6df"/><stop offset="1" stop-color="#222"/></linearGradient>
+<path id="spk" d="M0-11C1-2 2-1 11 0 2 1 1 2 0 11-1 2-2 1-11 0-2-1-1-2 0-11Z"/>
+<symbol id="mMint" viewBox="0 0 360 200"><rect x="20" y="70" width="320" height="50" fill="url(#gBar)" opacity=".85"/><circle cx="180" cy="95" r="64" fill="url(#oMint)"/>
+<g stroke="#2f7f6a" stroke-width="2"><path d="M70 98V142M130 106V152M250 94V140M300 110V150"/></g><g fill="#2f7f6a"><rect x="66" y="140" width="8" height="8"/><rect x="126" y="150" width="8" height="8"/><rect x="246" y="138" width="8" height="8"/><rect x="296" y="148" width="8" height="8"/></g>
+<g fill="url(#oLeaf)" stroke="#b9a8ff"><ellipse cx="70" cy="92" rx="28" ry="9"/><ellipse cx="130" cy="100" rx="30" ry="10"/><ellipse cx="250" cy="88" rx="30" ry="10"/><ellipse cx="300" cy="104" rx="26" ry="9"/></g>
+<ellipse cx="180" cy="96" rx="27" ry="14" fill="none" stroke="#e0302a" stroke-width="1.8"/><text x="180" y="102" text-anchor="middle" font-size="16" fill="#e0302a" font-family="Noto Serif SC,serif">醉</text></symbol>
+<symbol id="mLav" viewBox="0 0 360 200"><path d="M20 100H340" stroke="#888" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
+<rect x="160" y="28" width="40" height="140" fill="url(#gVio)"/><ellipse cx="150" cy="120" rx="60" ry="24" fill="#b9a8ff" opacity=".35"/><ellipse cx="215" cy="126" rx="55" ry="20" fill="#b9a8ff" opacity=".3"/>
+<g fill="#fff" stroke="#b9a8ff" stroke-width="3"><circle cx="180" cy="44" r="10"/><circle cx="180" cy="72" r="10"/><circle cx="166" cy="58" r="10"/><circle cx="194" cy="58" r="10"/></g><circle cx="180" cy="58" r="4" fill="#5a2fd0"/>
+<g fill="none" stroke="#b9a8ff" stroke-width="2.5"><circle cx="50" cy="100" r="18"/><circle cx="105" cy="100" r="18"/><circle cx="255" cy="100" r="18"/><circle cx="310" cy="100" r="18"/></g>
+<g fill="#fff" stroke="#e0302a" stroke-width="1.8"><ellipse cx="85" cy="100" rx="14" ry="24"/><ellipse cx="275" cy="100" rx="14" ry="24"/></g>
+<g font-size="15" fill="#e0302a" text-anchor="middle" font-family="Noto Serif SC,serif"><text x="85" y="105">霭</text><text x="275" y="105">霏</text></g>
+<use href="#spk" x="130" y="100" fill="#fff"/><use href="#spk" x="232" y="100" fill="#fff"/></symbol>
+<symbol id="mCob" viewBox="0 0 360 200"><path d="M20 100H340" stroke="#111" stroke-width="2" stroke-dasharray="1 7"/>
+<g opacity=".25" fill="#778"><ellipse cx="120" cy="100" rx="60" ry="30"/><ellipse cx="270" cy="100" rx="80" ry="32"/></g>
+<rect x="40" y="85" width="80" height="30" fill="url(#gCob)"/><rect x="215" y="85" width="120" height="30" fill="url(#gCob)"/>
+<g fill="none" stroke="#111"><circle cx="180" cy="100" r="30"/><circle cx="180" cy="100" r="46"/><ellipse cx="180" cy="100" rx="78" ry="12" transform="rotate(-20 180 100)"/></g>
+<circle cx="180" cy="100" r="22" fill="url(#oCob)"/><circle cx="180" cy="100" r="12" fill="#1a3cff"/>
+<g stroke="#1a3cff"><path d="M180 100L250 160M180 100L290 165M180 100L335 172M180 100L40 30"/></g><g fill="#1a3cff"><rect x="247" y="157" width="6" height="6"/><rect x="287" y="162" width="6" height="6"/><rect x="332" y="169" width="6" height="6"/></g>
+<g fill="#f4c86a"><path d="M250 36l8 0-4 9zM270 36l8 0-4 9zM290 36l8 0-4 9z"/><path d="M45 160l5-9 5 9z"/></g></symbol>
+<symbol id="mIce" viewBox="0 0 360 200"><rect x="20" y="96" width="320" height="42" fill="#7f9cf0" opacity=".8"/>
+<g fill="#fff"><use href="#spk" x="55" y="117"/><use href="#spk" x="105" y="117"/><use href="#spk" x="255" y="117"/><use href="#spk" x="305" y="117"/></g>
+<rect x="172" y="46" width="16" height="110" fill="url(#gPink)"/><circle cx="180" cy="46" r="28" fill="url(#oIce)"/><circle cx="125" cy="160" r="16" fill="url(#oIce)"/><circle cx="235" cy="160" r="16" fill="url(#oIce)"/><circle cx="135" cy="58" r="12" fill="url(#oIce)"/><circle cx="225" cy="58" r="12" fill="url(#oIce)"/>
+<g fill="#1d1d22"><rect x="26" y="146" width="7" height="7"/><rect x="326" y="146" width="7" height="7"/><rect x="146" y="76" width="7" height="7"/><rect x="207" y="76" width="7" height="7"/></g></symbol>
+</defs></svg>
+<main>
+<h1>国风构成 · 赛博界面</h1>
+<p style="letter-spacing:.25em;font-size:.8rem">CHINESE CONSTRUCTIVISM × CYBERPUNK · IN-GAME UI PRESENTATION</p>
+<p>从参考图中提炼出的语言：灰度渐变色带做“地平线”，发光圆环做“灵眼”，朱红印章做落款，虚线与方点做节奏，三角与星芒做点缀。每个界面一种主色，其余留白。</p>
+<div class="sw">
+<div><i style="background:#5df2b6"></i><span>石绿 Mint<br>#5DF2B6</span></div>
+<div><i style="background:#b9a8ff"></i><span>紫藤 Wisteria<br>#B9A8FF</span></div>
+<div><i style="background:#1a3cff"></i><span>钴蓝 Cobalt<br>#1A3CFF</span></div>
+<div><i style="background:#8fd8ff"></i><span>冰蓝 Ice<br>#8FD8FF</span></div>
+<div><i style="background:#e0302a"></i><span>朱砂 Cinnabar<br>#E0302A</span></div>
+<div><i style="background:#f4c86a"></i><span>藤黄 Gold<br>#F4C86A</span></div>
+</div>
+
+<h2>01 美术素材<small>ART ASSETS</small></h2>
+<p>四组横幅图形，沿用参考图的色带 + 光环 + 朱印构图，可直接作为事件封面或场景头图。</p>
+<div class="grid">
+<figure><div class="art"><svg viewBox="0 0 360 200"><use href="#mMint"/></svg></div><figcaption class="zh">荷风醉 · Lotus Haze</figcaption></figure>
+<figure><div class="art"><svg viewBox="0 0 360 200"><use href="#mLav"/></svg></div><figcaption class="zh">浮光霭霭 · Drifting Light</figcaption></figure>
+<figure><div class="art"><svg viewBox="0 0 360 200"><use href="#mCob"/></svg></div><figcaption class="zh">星轨 · Star Orbit</figcaption></figure>
+<figure><div class="art"><svg viewBox="0 0 360 200"><use href="#mIce"/></svg></div><figcaption class="zh">浑如梦 · Dream Glass</figcaption></figure>
+</div>
+
+<h2>02 场景界面<small>SCENE INTERFACES</small></h2>
+<p>左：庭院主界面。右：地图界面，房屋图标标出当前位置。</p>
+<div class="grid">
+<figure><div class="scr">
+<div class="halo"></div><div class="gbar"></div>
+<svg style="left:37%;top:20%;width:26%" viewBox="0 0 120 90"><path d="M4 38Q60-14 116 38L104 40Q60 6 16 40Z" fill="#d6d6dd"/><path d="M22 48Q60 14 98 48L90 50Q60 26 30 50Z" fill="#e8e8ee"/><g fill="#c0c0c9"><rect x="34" y="52" width="6" height="30"/><rect x="57" y="52" width="6" height="30"/><rect x="80" y="52" width="6" height="30"/></g><rect x="20" y="82" width="80" height="4" fill="#8f8f9c"/></svg>
+<div class="top"><span class="chip">第三日 · 辰时</span><span style="display:flex;gap:.8cqw"><span class="chip"><b style="background:#f4c86a"></b>金 2</span><span class="chip"><b style="background:#5df2b6"></b>木 3</span><span class="chip"><b style="background:#1a3cff"></b>水 1</span><span class="chip"><b style="background:#e0302a"></b>火 2</span><span class="chip"><b style="background:#b98a4a"></b>土 1</span></span></div>
+<div class="sealv" style="left:6%;top:36%">闲庭院</div>
+<div class="dock"><div class="btn"><u></u>出行</div><div class="btn"><u></u>事件</div><div class="btn"><u></u>行囊</div><div class="btn"><u></u>休憩</div></div>
+</div><figcaption class="zh">庭院 · Courtyard</figcaption></figure>
+<figure><div class="scr">
+<svg class="fill" viewBox="0 0 160 90" preserveAspectRatio="none"><path d="M20 60Q50 20 80 45T140 30" fill="none" stroke="#777" stroke-width=".7" stroke-dasharray=".4 2.2" stroke-linecap="round"/></svg>
+<div class="gbar" style="top:78%;height:5%;left:4%;right:4%;opacity:.35"></div>
+<div class="top"><span class="chip">地图 · 三处</span><span class="chip">第三日 · 辰时</span></div>
+<div class="node" style="left:12.5%;top:66.7%"></div><div class="lab" style="left:12.5%;top:80%">药庐</div>
+<div class="node cur" style="left:50%;top:50%"></div><div class="lab" style="left:50%;top:64%">闲庭院 · 当前</div>
+<svg style="left:46.8%;top:43%;width:6.4%" viewBox="0 0 120 90"><path d="M4 38Q60-14 116 38L104 40Q60 6 16 40Z" fill="#5a2fd0"/><rect x="20" y="52" width="80" height="26" fill="#5a2fd0" opacity=".7"/></svg>
+<div class="node" style="left:87.5%;top:33.3%"></div><div class="lab" style="left:87.5%;top:47%">云岫</div>
+<div class="sealv" style="left:4%;top:14%;font-size:1.8cqw">行</div>
+<div class="chip" style="right:3%;bottom:5%;display:flex;gap:1cqw;align-items:center"><span style="width:1.2cqw;height:1.2cqw;background:#5df2b6"></span>可达<span style="width:1.2cqw;height:1.2cqw;background:#5a2fd0"></span>当前</div>
+</div><figcaption class="zh">地图 · Map</figcaption></figure>
+</div>
+
+<h2>03 事件界面<small>EVENT INTERFACE</small></h2>
+<p>左侧为事件封面，右侧为事件卡：描述、五行雷达与“掷”。点击“掷”，墨点在角色五行区域内碰撞滚动，最终停点决定结果。</p>
+<figure style="margin-top:16px"><div class="scr" id="ev">
+<svg class="fill" style="width:50%" viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice"><use href="#mLav"/></svg>
+<div class="sealv" style="left:3%;top:8%">事</div>
+<div class="card">
+<h3>浮光霭霭</h3><p style="letter-spacing:.3em;font-size:1.1cqw">DRIFTING LIGHT</p>
+<p>薄雾浮光，药炉将沸。需金、木、火相济，方可入内。</p>
+<div style="display:flex;gap:2cqw;align-items:center;flex:1;min-height:0">
+<svg viewBox="0 0 200 200" style="height:100%;max-width:55%"><g fill="none" stroke="currentColor" stroke-opacity=".25"><polygon id="g1"/><polygon id="g2"/><polygon id="g3"/></g>
+<polygon id="pp" fill="#222" fill-opacity=".25" stroke="currentColor"/><polygon id="pr" fill="#5df2b6" fill-opacity=".3" stroke="#2f8f72" stroke-width="1.5" stroke-dasharray="5 3"/>
+<circle id="dt" r="4.5" cx="100" cy="100" fill="currentColor" stroke="#fff" stroke-width="1"/>
+<g font-size="12" text-anchor="middle" font-family="Noto Serif SC,serif" fill="currentColor"><text x="100" y="9">金</text><text x="195" y="68">木</text><text x="160" y="196">水</text><text x="40" y="196">火</text><text x="5" y="68">土</text></g></svg>
+<div style="font-size:1.4cqw;line-height:1.9;color:var(--mut)"><span style="color:var(--mintd)">▬ ▬</span> 事件所需 金1 木3 火1<br><span style="color:var(--fg)">■</span> 角色五行<br><span style="color:#b9962e">◆</span> 大成功核心</div></div>
+<div class="res" id="res"></div>
+<button class="cast" id="cast">掷</button>
+</div></div>
+<figcaption class="zh">事件卡 · Event Card（可点击）</figcaption></figure>
+<div class="tiers">
+<div class="tier"><em style="background:radial-gradient(circle,#f4c86a,transparent 70%)"></em><div class="zh">大成功</div><small>CRITICAL SUCCESS · 吉</small></div>
+<div class="tier"><em style="background:radial-gradient(circle,#5df2b6,transparent 70%)"></em><div class="zh">成功</div><small>SUCCESS · 成</small></div>
+<div class="tier"><em style="background:radial-gradient(circle,#c9915a,transparent 70%)"></em><div class="zh">失败</div><small>FAILURE · 败</small></div>
+<div class="tier"><em style="background:radial-gradient(circle,#e0302a,transparent 70%)"></em><div class="zh">大失败</div><small>CRITICAL FAILURE · 凶</small></div>
+</div>
+
+<h2>04 落地建议<small>HANDOFF</small></h2>
+<ul><li>色带、光环、星芒、虚线均为独立矢量层，可导出为 Unity UI Sprite（SVG Importer 或 PNG 2×）。</li><li>光环用径向渐变贴图 + Additive 材质；朱印统一 52px 方章，旋转 −6°。</li><li>界面主色按场景切换：庭院用石绿，事件用紫藤，战斗或星象用钴蓝。</li></ul>
+</main>
+<script>
+(function(){
+var N=5,C=100,R=78;
+function dir(i){var a=Math.PI/2-i*2*Math.PI/N;return[Math.cos(a),-Math.sin(a)]}
+function poly(v){var nz=v.filter(function(x){return x>0}).length,p=[];for(var i=0;i<N;i++){var x=v[i];if(x<=0){if(nz>=3)continue;x=.3}var d=dir(i);p.push([C+d[0]*R*x/3,C+d[1]*R*x/3])}return p}
+function pts(p){return p.map(function(q){return q[0].toFixed(1)+","+q[1].toFixed(1)}).join(" ")}
+function ins(t,p){var o=false;for(var i=0,j=p.length-1;i<p.length;j=i++){var a=p[i],b=p[j];if((a[1]>t[1])!=(b[1]>t[1])&&t[0]<(b[0]-a[0])*(t[1]-a[1])/(b[1]-a[1])+a[0])o=!o}return o}
+function cen(p){var x=0,y=0;p.forEach(function(q){x+=q[0];y+=q[1]});return[x/p.length,y/p.length]}
+function sc(p,f){var c=cen(p);return p.map(function(q){return[c[0]+(q[0]-c[0])*f,c[1]+(q[1]-c[1])*f]})}
+var prov=poly([2,3,1.5,2.5,1]),req=poly([1,3,0,1,0]),$=function(i){return document.getElementById(i)};
+$("pp").setAttribute("points",pts(prov));$("pr").setAttribute("points",pts(req));
+[1,2,3].forEach(function(g){var p=[];for(var i=0;i<N;i++){var d=dir(i);p.push([C+d[0]*R*g/3,C+d[1]*R*g/3])}$("g"+g).setAttribute("points",pts(p))});
+var T=[["大失败","凶","#e0302a"],["失败","败","#b0743a"],["成功","成","#2f8f72"],["大成功","吉","#b9962e"]];
+function sim(){var P=cen(prov),x=P[0],y=P[1],a=Math.random()*6.283,dx=Math.cos(a),dy=Math.sin(a),dt=1/120,v0=1150,k=Math.log(v0/1.4)/3.6,s=v0,out=[[x,y]];
+ for(var i=0;i<900&&s>1.4;i++){var nx=x+dx*s*dt,ny=y+dy*s*dt;
+  if(ins([nx,ny],prov)){x=nx;y=ny}else{var b=1e9,e=0;for(var j=0;j<prov.length;j++){var A=prov[j],B=prov[(j+1)%prov.length],ex=B[0]-A[0],ey=B[1]-A[1],l=ex*ex+ey*ey,t=Math.max(0,Math.min(1,((nx-A[0])*ex+(ny-A[1])*ey)/l)),d=Math.hypot(nx-A[0]-ex*t,ny-A[1]-ey*t);if(d<b){b=d;e=j}}
+   var A2=prov[e],B2=prov[(e+1)%prov.length],m=Math.hypot(B2[0]-A2[0],B2[1]-A2[1]),n0=-(B2[1]-A2[1])/m,n1=(B2[0]-A2[0])/m,dn=dx*n0+dy*n1;dx-=2*dn*n0;dy-=2*dn*n1}
+  s*=Math.exp(-k*dt);out.push([x,y])}
+ return out}
+function tier(p){if(!ins(p,req))return ins(p,sc(req,1.4))?1:0;return ins(p,sc(req,.4))?3:2}
+var busy=false;
+$("cast").onclick=function(){if(busy)return;busy=true;$("cast").disabled=true;$("res").innerHTML="";var path=sim(),t0=performance.now(),dot=$("dt");
+ (function f(now){var i=Math.floor((now-t0)/1000*120);if(i>=path.length-1){var q=path[path.length-1],r=T[tier(q)];dot.setAttribute("cx",q[0]);dot.setAttribute("cy",q[1]);$("res").innerHTML="<span style=\"color:"+r[2]+"\">"+r[0]+"</span><i>"+r[1]+"</i>";busy=false;$("cast").disabled=false;return}
+  dot.setAttribute("cx",path[i][0]);dot.setAttribute("cy",path[i][1]);requestAnimationFrame(f)})(t0)};
+})();
+</script>
+</body>
+</html>
